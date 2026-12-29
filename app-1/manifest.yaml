@@ -51,7 +51,7 @@ spec:
       http:
         paths:
           - path: "/"
-            pathType: prefix
+            pathType: Exact
             backend:
               service:
                 name: app-1
