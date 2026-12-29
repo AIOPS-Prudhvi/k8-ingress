@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
       - name: app-1
-        image: prudhvi0906/app1
+        image: prudhvi0906/app1:latest
         ports:
         - containerPort: 80
 ---
