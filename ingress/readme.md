@@ -10,7 +10,7 @@ Lets the controller's ServiceAccount assume an IAM role (IRSA).
 ```bash
 eksctl utils associate-iam-oidc-provider \
   --region us-east-1 \
-  --cluster roboshop \
+  --cluster roboshop-dev \
   --approve
 ```
 
@@ -41,10 +41,10 @@ Binds the `aws-load-balancer-controller` SA to the IAM policy above.
 
 ```bash
 eksctl create iamserviceaccount \
-  --cluster=roboshop \
+  --cluster=roboshop-dev \
   --namespace=kube-system \
   --name=aws-load-balancer-controller \
-  --attach-policy-arn=arn:aws:iam::880420038963:policy/AWSLoadBalancerControllerIAMPolicy \
+  --attach-policy-arn=arn:aws:iam::678642750174:policy/AWSLoadBalancerControllerIAMPolicy \
   --override-existing-serviceaccounts \
   --region us-east-1 \
   --approve
@@ -60,7 +60,7 @@ helm repo update
 
 helm install aws-load-balancer-controller eks/aws-load-balancer-controller \
   -n kube-system \
-  --set clusterName=roboshop \
+  --set clusterName=roboshop-dev \
   --set serviceAccount.create=false \
   --set serviceAccount.name=aws-load-balancer-controller
 ```
